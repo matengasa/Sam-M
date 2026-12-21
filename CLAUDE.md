@@ -1,1 +1,2 @@
 - Telemetry: when Ferry Rush gains screens, levels, modes, settings or other content, update the registry manifest `FerryRush/Assets/Resources/Telemetry/telemetry_registry.ugtr` first (re-validate, re-upload, publish any new `.ugtsevent`), then the instrumentation in `FerryRush/Assets/FerryRush/Scripts/Telemetry/Telemetry.cs`.
+- When building gameplay, feel, audio, shell, or live features, load the `craft-game-floors` skill; if it isn't installed, ask the user whether to run `unity skill install <client>` (ask: never run it without a yes).
