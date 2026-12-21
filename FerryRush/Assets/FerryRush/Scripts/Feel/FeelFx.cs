@@ -34,7 +34,7 @@ namespace FerryRush
 
             m_Puff = MakeSystem("Puff", 0.45f, 0.25f, 0.5f, 1.5f, -0.05f, 40);
             m_Burst = MakeSystem("Burst", 0.6f, 0.12f, 2.2f, 3.2f, 0.5f, 120);
-            m_Confetti = MakeSystem("Confetti", 1.3f, 0.16f, 5f, 8f, 1.1f, 200);
+            m_Confetti = MakeSystem("Confetti", 1.4f, 0.3f, 4f, 7f, 1.1f, 240);
             m_Motes = MakeSystem("Motes", 7f, 0.08f, 0.05f, 0.2f, -0.01f, 40);
             var shape = m_Motes.shape;
             shape.enabled = true;
@@ -155,9 +155,11 @@ namespace FerryRush
             var top = f.transform.position + Vector3.up * 1.5f;
             if (full)
             {
-                Emit(m_Confetti, top, Palette.Match[f.ColorIndex], 18);
-                Emit(m_Confetti, top, Palette.Accent, 12);
-                GameUI.Instance?.FloatText(top + Vector3.up * 0.5f, "FULL! +" + GameLoop.Instance.fullFerryBonus, Palette.Accent);
+                Emit(m_Confetti, top, Palette.Match[f.ColorIndex], 30);
+                Emit(m_Confetti, top, Palette.Accent, 20);
+                // In front of the hull, clear of the deck's "+10" pops and the HUD, and bigger:
+                // the round's payoff reads first.
+                GameUI.Instance?.FloatText(f.transform.position + new Vector3(0f, 1f, -2.5f), "FULL! +" + GameLoop.Instance.fullFerryBonus, Palette.Accent, 84f);
             }
             else
             {

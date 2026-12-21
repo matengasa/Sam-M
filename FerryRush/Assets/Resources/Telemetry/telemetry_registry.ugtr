@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ugs-config-schemas.unity3d.com/v1/insights/telemetry-registry.schema.json",
+  "schema_version": "1.0-draft",
+  "project": {
+    "unity_project_id": "db765de7-2998-4651-a72e-00589393dea7",
+    "app_version": "0.1.0",
+    "audience": "general",
+    "identity": { "source": "ugs_authentication", "note": "Anonymous Unity Authentication sign-in at boot (LiveOps.cs); no account linking." }
+  },
+  "profile": {
+    "progression_topology": "linear_levels",
+    "session_cadence": "bite_size",
+    "appointment_pressure": false,
+    "economy_structure": ["none"],
+    "monetization": ["none"],
+    "social_fabric": "async_competitive",
+    "content_model": { "authorship": "procedural", "delivery": "live_ops" },
+    "skill_expression": "puzzle",
+    "player_role": "symmetric",
+    "consent_surfaces": ["none"],
+    "declared_by": "agent",
+    "confidence_notes": "Topology: one level counter that a win increments, levels generated from their number (LevelGen.cs), so linear_levels with nodes registered dynamically. Social fabric: a global score leaderboard is the only social surface (async_competitive). Content delivery: Remote Config drives a live-ops flag but levels are generated on the device; live_ops chosen for the remote flag, procedural for authorship. Audience: general, inferred; no age gate in the code."
+  },
+  "screens": [
+    { "id": "scr_title", "name": "Title", "kind": "menu", "unity_ref": { "scene": "Assets/FerryRush/Scenes/Harbor.unity", "class": "FerryRush.GameUI", "object_path": "UI/Title" }, "nav_edges": ["gameplay"] },
+    { "id": "scr_hud", "name": "HUD", "kind": "hud", "unity_ref": { "scene": "Assets/FerryRush/Scenes/Harbor.unity", "class": "FerryRush.GameUI", "object_path": "UI/Safe/HUD" }, "nav_edges": ["scr_pause", "scr_ended"] },
+    { "id": "scr_pause", "name": "Pause", "kind": "overlay", "unity_ref": { "scene": "Assets/FerryRush/Scenes/Harbor.unity", "class": "FerryRush.GameUI", "object_path": "UI/Pause" }, "nav_edges": ["scr_hud", "scr_settings", "scr_title", "gameplay"] },
+    { "id": "scr_settings", "name": "Settings", "kind": "overlay", "unity_ref": { "scene": "Assets/FerryRush/Scenes/Harbor.unity", "class": "FerryRush.GameUI", "object_path": "UI/Settings" }, "nav_edges": ["scr_pause"] },
+    { "id": "scr_ended", "name": "Run end", "kind": "menu", "unity_ref": { "scene": "Assets/FerryRush/Scenes/Harbor.unity", "class": "FerryRush.GameUI", "object_path": "UI/Ended" }, "nav_edges": ["gameplay", "scr_title"] }
+  ],
+  "modes": [ { "id": "mode_classic", "name": "Classic" } ],
+  "progression": { "structure": "linear", "nodes": [] },
+  "enums": { "outcome_reasons": ["bays_full", "restart", "to_title"], "difficulty_labels": [], "earn_spend_reasons": [] },
+  "custom_events": [
+    { "name": "x_ferry_sailed", "version": "0.1.0",
+      "trigger_note": "a ferry departs the pier, full or with no waiting vehicle that fits; mid-attempt",
+      "owner_note": "no standard event covers a packing round; it carries how well the deck was packed" },
+    { "name": "x_vehicle_blocked", "version": "0.1.0",
+      "trigger_note": "the player taps a vehicle whose exit is blocked by another vehicle; mid-attempt",
+      "owner_note": "no standard event covers a rejected move; blocked taps are the puzzle's main error signal" }
+  ],
+  "dynamic": { "enabled": true, "entity_types": ["progression.nodes"] }
+}

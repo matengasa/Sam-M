@@ -40,6 +40,8 @@ namespace FerryRush
 
         static bool InLot(Vector2Int c) => c.x >= 0 && c.y >= 0 && c.x < Layout.LotW && c.y < Layout.LotH;
 
+        public static event System.Action<Vehicle> TapBlocked;
+
         // The player's verb. Public so touch, mouse and checks all drive the same path.
         public void Tap(Vehicle v)
         {
@@ -54,6 +56,7 @@ namespace FerryRush
                 v.Bump(0.28f);
                 blocker.Wobble();
                 FeelFx.Instance?.Blocked(v, blocker);
+                TapBlocked?.Invoke(v);
                 return;
             }
 

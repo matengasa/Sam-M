@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "x_vehicle_blocked",
+  "version": "0.1.0",
+  "description": "The player tapped a vehicle whose way out of the lot is blocked.",
+  "type": "object",
+  "properties": {
+    "vehicle_units": { "type": "integer", "description": "Deck spaces of the tapped vehicle: car 1, van 2, boat trailer 3." }
+  },
+  "required": ["vehicle_units"],
+  "additionalProperties": false
+}

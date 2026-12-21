@@ -148,7 +148,8 @@ PlayerSettings:
   visionOSBundleVersion: 1.0
   tvOSBundleVersion: 1.0
   bundleVersion: 0.1.0
-  preloadedAssets: []
+  preloadedAssets:
+  - {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   metroInputSource: 0
   wsaTransparentSwapchain: 0
   m_HolographicPauseOnTrackingLoss: 1
@@ -528,7 +529,10 @@ PlayerSettings:
       m_Height: 720
       m_Kind: 1
       m_SubKind: 
-  m_BuildTargetBatching: []
+  m_BuildTargetBatching:
+  - m_BuildTarget: Standalone
+    m_StaticBatching: 1
+    m_DynamicBatching: 0
   m_BuildTargetShaderSettings: []
   m_BuildTargetGraphicsJobs: []
   m_BuildTargetGraphicsJobMode: []
@@ -829,7 +833,26 @@ PlayerSettings:
   webGLCloseOnQuit: 0
   webWasm2023: 0
   webEnableSubmoduleStrippingCompatibility: 0
-  scriptingDefineSymbols: {}
+  scriptingDefineSymbols:
+    Android: UGTS_GENERATED_EVENTS
+    EmbeddedLinux: UGTS_GENERATED_EVENTS
+    GameCoreScarlett: UGTS_GENERATED_EVENTS
+    GameCoreXboxOne: UGTS_GENERATED_EVENTS
+    Kepler: UGTS_GENERATED_EVENTS
+    LinuxHeadlessSimulation: UGTS_GENERATED_EVENTS
+    Nintendo Switch: UGTS_GENERATED_EVENTS
+    Nintendo Switch 2: UGTS_GENERATED_EVENTS
+    PS4: UGTS_GENERATED_EVENTS
+    PS5: UGTS_GENERATED_EVENTS
+    QNX: UGTS_GENERATED_EVENTS
+    Server: UGTS_GENERATED_EVENTS
+    Standalone: UGTS_GENERATED_EVENTS
+    VisionOS: UGTS_GENERATED_EVENTS
+    WebGL: UGTS_GENERATED_EVENTS
+    Windows Store Apps: UGTS_GENERATED_EVENTS
+    XboxOne: UGTS_GENERATED_EVENTS
+    iPhone: UGTS_GENERATED_EVENTS
+    tvOS: UGTS_GENERATED_EVENTS
   additionalCompilerArguments: {}
   platformArchitecture: {}
   scriptingBackend:

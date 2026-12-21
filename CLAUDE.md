@@ -1,0 +1,1 @@
+- Telemetry: when Ferry Rush gains screens, levels, modes, settings or other content, update the registry manifest `FerryRush/Assets/Resources/Telemetry/telemetry_registry.ugtr` first (re-validate, re-upload, publish any new `.ugtsevent`), then the instrumentation in `FerryRush/Assets/FerryRush/Scripts/Telemetry/Telemetry.cs`.

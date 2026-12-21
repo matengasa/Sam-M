@@ -1,0 +1,61 @@
+{
+  "fingerprint": {
+    "script_count": 22,
+    "newest_script_mtime": "2026-12-21T08:10:06Z",
+    "count_rule": "all .cs under Assets/ incl. Plugins/, excl. Library/ (no native plugins, no IAP catalog)"
+  },
+  "bus": {
+    "present": true,
+    "class": "FerryRush.GameLoop",
+    "kind": "instance C# events on the run-state owner, plus small static events on Dock, Progress, AudioGain and LiveOps",
+    "evidence": "Assets/FerryRush/Scripts/Core/GameLoop.cs:39 (public event Action<RunState> StateChanged)",
+    "events": [
+      { "name": "GameLoop.StateChanged", "evidence": "Assets/FerryRush/Scripts/Core/GameLoop.cs:39 (StateChanged)" },
+      { "name": "GameLoop.ProgressChanged", "evidence": "Assets/FerryRush/Scripts/Core/GameLoop.cs:40 (ProgressChanged)" },
+      { "name": "Dock.Changed", "evidence": "Assets/FerryRush/Scripts/Gameplay/Dock.cs:23 (public event Action Changed)" },
+      { "name": "Progress.Changed", "evidence": "Assets/FerryRush/Scripts/Core/Progress.cs:31 (public static event Action Changed)" },
+      { "name": "AudioGain.Changed", "evidence": "Assets/FerryRush/Scripts/Feel/GameAudio.cs:13 (public static event Action Changed)" },
+      { "name": "LiveOps.RankChanged", "evidence": "Assets/FerryRush/Scripts/Live/LiveOps.cs:37 (RankChanged)" }
+    ],
+    "checked": "grep 'event ' over Assets/FerryRush/Scripts: 6 declarations. Subscribers: StateChanged += at UI/GameUI.cs:62, Feel/FeelFx.cs:108, Feel/GameAudio.cs:81, Gameplay/CameraDirector.cs:18, Live/LiveOps.cs:189; ProgressChanged += at UI/GameUI.cs:63; Dock.Changed += at UI/GameUI.cs:64; RankChanged += at UI/GameUI.cs:65; AudioGain.Changed += at Feel/GameAudio.cs:74. No GameEventBus/EventBus/Signal/Messenger/MessageBroker hits."
+  },
+  "existing_analytics": [],
+  "state_owners": [
+    { "class": "GameLoop", "owns": "run state (Ready/Running/Paused/Won/Lost), level, score, delivered vehicles, restart and title reloads", "evidence": "Assets/FerryRush/Scripts/Core/GameLoop.cs:13 (public static GameLoop Instance)", "file": "Assets/FerryRush/Scripts/Core/GameLoop.cs" },
+    { "class": "Dock", "owns": "ferry and bay state; ferry departures; win trigger when no colour is left", "evidence": "Assets/FerryRush/Scripts/Gameplay/Dock.cs:124 (GameLoop.Instance?.OnFerrySailed(full))", "file": "Assets/FerryRush/Scripts/Gameplay/Dock.cs" },
+    { "class": "Board", "owns": "the parking lot grid; tap resolution (blocked, lose on full bays, launch)", "evidence": "Assets/FerryRush/Scripts/Gameplay/Board.cs:66 (loop.Lose(\"All five bays are full\"))", "file": "Assets/FerryRush/Scripts/Gameplay/Board.cs" },
+    { "class": "GameUI", "owns": "screen visibility: title, HUD, pause, settings, ended", "evidence": "Assets/FerryRush/Scripts/UI/GameUI.cs:288 (foreach (var c in new[] { m_Title, m_Hud, m_Pause, m_Settings, m_Ended }))", "file": "Assets/FerryRush/Scripts/UI/GameUI.cs" }
+  ],
+  "screens": [
+    { "id": "scr_title", "kind": "menu", "evidence": "Assets/FerryRush/Scripts/UI/GameUI.cs:275 (case RunState.Ready: Swap(null, m_Title))" },
+    { "id": "scr_hud", "kind": "hud", "evidence": "Assets/FerryRush/Scripts/UI/GameUI.cs:276 (case RunState.Running: Swap(null, m_Hud))" },
+    { "id": "scr_pause", "kind": "overlay", "evidence": "Assets/FerryRush/Scripts/UI/GameUI.cs:277 (case RunState.Paused: Swap(null, m_Pause, keepHud: true))" },
+    { "id": "scr_settings", "kind": "overlay", "evidence": "Assets/FerryRush/Scripts/UI/GameUI.cs:232 (Swap(m_Pause, m_Settings))" },
+    { "id": "scr_ended", "kind": "menu", "evidence": "Assets/FerryRush/Scripts/UI/GameUI.cs:321 (yield return FadeSwap(m_Ended, false))" }
+  ],
+  "modes": [
+    { "id": "mode_classic", "evidence": "Assets/FerryRush/Scripts/Core/GameLoop.cs:66 (public void StartRun())" }
+  ],
+  "progression": {
+    "topology_candidate": "linear_levels",
+    "checked": "Progress stores a single level counter that RecordWin increments; LevelGen builds each level from its number with a fixed seed, so the level list is unbounded and generated at runtime.",
+    "evidence": "Assets/FerryRush/Scripts/Gameplay/LevelGen.cs:27 (public static List<VehicleSpec> Generate(int level, int width, int height))",
+    "nodes": []
+  },
+  "resources": [],
+  "products": [],
+  "ad_placements": [],
+  "flows": [],
+  "settings": [
+    { "name": "music_volume", "evidence": "Assets/FerryRush/Scripts/Feel/GameAudio.cs:18 (PlayerPrefs.SetFloat(MusicKey, s_Music))" },
+    { "name": "sfx_volume", "evidence": "Assets/FerryRush/Scripts/Feel/GameAudio.cs:24 (PlayerPrefs.SetFloat(SfxKey, s_Sfx))" }
+  ],
+  "identity": {
+    "posture": "unity_auth",
+    "checked": "grep SignInAnonymouslyAsync|LinkWith|SignInWith over Assets/FerryRush/Scripts: one anonymous sign-in, no account linking.",
+    "evidence": "Assets/FerryRush/Scripts/Live/LiveOps.cs:65 (await AuthenticationService.Instance.SignInAnonymouslyAsync())"
+  },
+  "native_surfaces": [],
+  "iap": { "surface": "none", "unity_iap_version": "", "callback_sites": [] },
+  "unknowns": []
+}

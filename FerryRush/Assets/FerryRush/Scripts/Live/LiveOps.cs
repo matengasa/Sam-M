@@ -124,7 +124,7 @@ namespace FerryRush
             }
         }
 
-        public static async Task SubmitScoreAsync(int score)
+        public static async Task SubmitScoreAsync(int score, int level)
         {
             if (!SignedIn || !LiveOpsEnabled)
             {
@@ -135,6 +135,7 @@ namespace FerryRush
             {
                 SetRank("Rank: ...");
                 await LeaderboardsService.Instance.AddPlayerScoreAsync(LeaderboardId, score);
+                Telemetry.PostScore(score, level, LeaderboardId);
                 var me = await LeaderboardsService.Instance.GetPlayerScoreAsync(LeaderboardId);
                 SetRank($"Rank #{me.Rank + 1}  ·  {me.PlayerName}");
             }
@@ -159,10 +160,10 @@ namespace FerryRush
         }
 
         // Run-end hooks, called by the runner from GameLoop's transitions.
-        internal static void OnRunEnded(bool won, int score)
+        internal static void OnRunEnded(bool won, int score, int level)
         {
             _ = SaveProgressAsync();
-            if (won) _ = SubmitScoreAsync(score);
+            if (won) _ = SubmitScoreAsync(score, level);
             else SetRank(RankText);
         }
     }
@@ -189,7 +190,7 @@ namespace FerryRush
                 loop.StateChanged += s =>
                 {
                     if (s == RunState.Won || s == RunState.Lost)
-                        LiveOps.OnRunEnded(s == RunState.Won, loop.Score);
+                        LiveOps.OnRunEnded(s == RunState.Won, loop.Score, loop.Level);
                 };
             }
         }

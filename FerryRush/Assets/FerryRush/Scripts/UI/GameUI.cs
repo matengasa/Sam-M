@@ -186,9 +186,17 @@ namespace FerryRush
             UiKit.Place(scrim.rectTransform, new Vector2(0.5f, 0.6f), Vector2.zero, new Vector2(980f, 330f));
 
             var shadow = UiKit.Text("NameShadow", t, "FERRY RUSH", 150f, Palette.Shadow, TextAlignmentOptions.Center, 6f, 0f);
-            UiKit.Place(shadow.rectTransform, new Vector2(0.5f, 0.6f), new Vector2(6f, 24f), new Vector2(1000f, 200f));
+            UiKit.Place(shadow.rectTransform, new Vector2(0.5f, 0.6f), new Vector2(6f, 24f), new Vector2(900f, 200f));
             var name = UiKit.Text("Name", t, "FERRY RUSH", 150f, Palette.Accent, TextAlignmentOptions.Center, 6f, 0.12f);
-            UiKit.Place(name.rectTransform, new Vector2(0.5f, 0.6f), new Vector2(0f, 30f), new Vector2(1000f, 200f));
+            UiKit.Place(name.rectTransform, new Vector2(0.5f, 0.6f), new Vector2(0f, 30f), new Vector2(900f, 200f));
+            // The wordmark fits inside the scrim at any portrait width; the shadow follows its size.
+            foreach (var label in new[] { name, shadow })
+            {
+                label.enableWordWrapping = false;
+                label.enableAutoSizing = true;
+                label.fontSizeMin = 80f;
+                label.fontSizeMax = 150f;
+            }
             m_TitleSub = UiKit.Text("Sub", t, "LEVEL 1", 46f, Palette.Paint, TextAlignmentOptions.Center, 4f);
             UiKit.Place(m_TitleSub.rectTransform, new Vector2(0.5f, 0.6f), new Vector2(0f, -100f), new Vector2(900f, 60f));
 
@@ -283,8 +291,18 @@ namespace FerryRush
             }
         }
 
+        // Raised where the settings card is actually shown or hidden (telemetry's overlay seam).
+        public static event System.Action<bool> SettingsVisibilityChanged;
+        bool m_SettingsShown;
+
         void ShowOnly(CanvasGroup g, bool keepHud = false)
         {
+            bool settings = g == m_Settings;
+            if (settings != m_SettingsShown)
+            {
+                m_SettingsShown = settings;
+                SettingsVisibilityChanged?.Invoke(settings);
+            }
             foreach (var c in new[] { m_Title, m_Hud, m_Pause, m_Settings, m_Ended })
             {
                 bool on = c == g || (keepHud && c == m_Hud);
@@ -396,14 +414,14 @@ namespace FerryRush
         }
 
         // Floating "+10" style text at a world position, rising and fading over 0.6 s.
-        public void FloatText(Vector3 world, string text, Color color)
+        public void FloatText(Vector3 world, string text, Color color, float size = 56f)
         {
             var cam = worldCamera ? worldCamera : Camera.main;
             if (!cam) return;
             var screen = cam.WorldToScreenPoint(world);
             if (screen.z < 0f) return;
             RectTransformUtility.ScreenPointToLocalPointInRectangle(m_FloatLayer, screen, null, out var local);
-            var t = UiKit.Text("Float", m_FloatLayer, text, 56f, color);
+            var t = UiKit.Text("Float", m_FloatLayer, text, size, color);
             t.rectTransform.sizeDelta = new Vector2(500f, 90f);
             t.rectTransform.anchoredPosition = local;
             StartCoroutine(FloatRoutine(t, local));
@@ -413,11 +431,11 @@ namespace FerryRush
         {
             t.transform.localScale = Vector3.one * 0.6f;
             StartCoroutine(Ease.Tween(0.15f, k => { if (t) t.transform.localScale = Vector3.one * Mathf.LerpUnclamped(0.6f, 1f, k); }, Ease.OutBack));
-            yield return Ease.Tween(0.6f, k =>
+            yield return Ease.Tween(0.9f, k =>
             {
                 if (!t) return;
                 t.rectTransform.anchoredPosition = start + new Vector2(0f, 110f * k);
-                t.alpha = k < 0.5f ? 1f : 1f - (k - 0.5f) * 2f;
+                t.alpha = k < 0.6f ? 1f : 1f - (k - 0.6f) * 2.5f;
             }, Ease.OutCubic);
             if (t) Destroy(t.gameObject);
         }

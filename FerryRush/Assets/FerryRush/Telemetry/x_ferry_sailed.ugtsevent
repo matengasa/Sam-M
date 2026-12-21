@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "x_ferry_sailed",
+  "version": "0.1.0",
+  "description": "A ferry left the pier, full or with space nothing left can fill.",
+  "type": "object",
+  "properties": {
+    "full": { "type": "boolean", "description": "All eight deck spaces were used." },
+    "units_loaded": { "type": "integer", "description": "Deck spaces used when it sailed." },
+    "color": { "type": "string", "enum": ["coral", "sunflower", "mint", "violet"], "description": "The ferry's colour." }
+  },
+  "required": ["full", "units_loaded", "color"],
+  "additionalProperties": false
+}

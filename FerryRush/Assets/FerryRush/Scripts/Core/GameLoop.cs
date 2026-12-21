@@ -39,6 +39,11 @@ namespace FerryRush
         public event Action<RunState> StateChanged;
         public event Action ProgressChanged;
 
+        // Static mirrors for listeners that outlive the scene (telemetry): every state the run
+        // enters, the starting state included, and a live run left by Retry or Title.
+        public static event Action<GameLoop, RunState> RunStateChanged;
+        public static event Action<GameLoop, string> RunLeft;
+
         void Awake()
         {
             Instance = this;
@@ -55,6 +60,10 @@ namespace FerryRush
             {
                 s_AutoStart = false;
                 StartRun();
+            }
+            else
+            {
+                RunStateChanged?.Invoke(this, State);
             }
         }
 
@@ -110,17 +119,18 @@ namespace FerryRush
         public void Restart()
         {
             s_AutoStart = true;
-            Reload();
+            Reload("restart");
         }
 
         public void ToTitle()
         {
             s_AutoStart = false;
-            Reload();
+            Reload("to_title");
         }
 
-        void Reload()
+        void Reload(string why)
         {
+            if (State == RunState.Running || State == RunState.Paused) RunLeft?.Invoke(this, why);
             Time.timeScale = 1f;
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
@@ -155,6 +165,7 @@ namespace FerryRush
         {
             State = s;
             StateChanged?.Invoke(s);
+            RunStateChanged?.Invoke(this, s);
         }
 
         void OnApplicationPause(bool paused)

@@ -21,6 +21,7 @@ namespace FerryRush
         public int BaysTotal => Layout.Bays;
         public int FerryColor => m_Ferry ? m_Ferry.ColorIndex : -1;
         public event Action Changed;
+        public static event Action<Ferry, bool> FerryDeparted;
 
         // Called by GameLoop once the lot is built: the first ferry sails in behind the title.
         public void Begin()
@@ -122,6 +123,7 @@ namespace FerryRush
             bool full = old.IsFull;
             FeelFx.Instance?.FerrySails(old, full);
             GameLoop.Instance?.OnFerrySailed(full);
+            FerryDeparted?.Invoke(old, full);
             Changed?.Invoke();
             yield return old.SailOut();
             Destroy(old.gameObject);
