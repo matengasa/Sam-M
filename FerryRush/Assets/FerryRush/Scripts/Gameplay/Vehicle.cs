@@ -18,8 +18,8 @@ namespace FerryRush
         public Vector2Int Head => Rear + Dir * (Length - 1);
         public Color Color => Palette.Match[ColorIndex];
 
-        public float driveSpeed = 11f;   // world units per second
-        public float turnSpeed = 720f;   // degrees per second
+        public float driveSpeed = 16f;   // world units per second
+        public float turnSpeed = 1080f;   // degrees per second
 
         Transform m_Body;          // visual root (bob, pop, bump act on this)
         Vector3 m_BodyBase;

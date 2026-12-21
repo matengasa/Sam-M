@@ -63,7 +63,7 @@ namespace FerryRush
                 // Nowhere to go: the bays are full and this one can't board.
                 FeelFx.Instance?.Blocked(v, null);
                 v.Bump(0.28f);
-                loop.Lose("The dock is jammed");
+                loop.Lose("All five bays are full");
                 return;
             }
 

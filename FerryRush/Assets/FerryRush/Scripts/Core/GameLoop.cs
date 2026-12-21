@@ -98,7 +98,7 @@ namespace FerryRush
             Set(RunState.Won);
         }
 
-        public void Lose(string reason = "The dock is jammed")
+        public void Lose(string reason = "All five bays are full")
         {
             if (State != RunState.Running) return;
             EndReason = reason;

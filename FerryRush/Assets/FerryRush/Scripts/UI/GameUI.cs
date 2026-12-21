@@ -209,6 +209,11 @@ namespace FerryRush
             UiKit.Place(band.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -24f), new Vector2(812f, 150f), new Vector2(0.5f, 1f));
             heading = UiKit.Text("Heading", band.transform, title, 84f, Palette.Paint, TextAlignmentOptions.Center, 6f);
             UiKit.Stretch(heading.rectTransform);
+            heading.rectTransform.offsetMin = new Vector2(30f, 0f);
+            heading.rectTransform.offsetMax = new Vector2(-30f, 0f);
+            heading.enableAutoSizing = true;
+            heading.fontSizeMin = 40f;
+            heading.fontSizeMax = 84f;
             return card.rectTransform;
         }
 
@@ -382,7 +387,8 @@ namespace FerryRush
             var loop = GameLoop.Instance;
             if (loop && Mathf.Abs(m_ShownScore - loop.Score) > 0.01f)
             {
-                m_ShownScore = Mathf.MoveTowards(m_ShownScore, loop.Score, Mathf.Max(60f, Mathf.Abs(loop.Score - m_ShownScore) * 6f) * Time.unscaledDeltaTime);
+                // Rate scales with the gap so any gain takes about a third of a second to count up.
+                m_ShownScore = Mathf.MoveTowards(m_ShownScore, loop.Score, Mathf.Max(20f, Mathf.Abs(loop.Score - m_ShownScore) * 3f) * Time.unscaledDeltaTime);
                 m_Score.text = Mathf.RoundToInt(m_ShownScore).ToString();
                 m_Score.transform.localScale = Vector3.one * (1f + Mathf.Min(0.2f, Mathf.Abs(loop.Score - m_ShownScore) * 0.01f));
             }

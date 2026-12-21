@@ -115,8 +115,10 @@ namespace FerryRush
             Stretch(handleArea);
             handleArea.offsetMin = new Vector2(30f, 0f);
             handleArea.offsetMax = new Vector2(-30f, 0f);
-            var handle = Panel("Handle", handleArea, Palette.Paint, Shapes.Circle, raycast: true);
+            var handle = Panel("Handle", handleArea, Palette.Water, Shapes.Circle, raycast: true);
             handle.rectTransform.sizeDelta = new Vector2(64f, 0f);
+            var dot = Panel("Dot", handle.transform, Palette.Paint, Shapes.Circle);
+            Place(dot.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(24f, 24f));
             s.fillRect = fill.rectTransform;
             s.handleRect = handle.rectTransform;
             s.targetGraphic = handle;

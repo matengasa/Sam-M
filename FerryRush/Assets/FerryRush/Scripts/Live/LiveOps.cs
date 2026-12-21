@@ -39,7 +39,8 @@ namespace FerryRush
         struct UserAttributes { }
         struct AppAttributes { }
 
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        // After scene load, so every services package has registered its initializer first.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Boot()
         {
             LiveOpsEnabled = true;

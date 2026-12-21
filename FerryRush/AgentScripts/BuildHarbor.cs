@@ -172,8 +172,9 @@ public static class BuildHarbor
         var violet = Mat("M_Violet", Palette.Violet, 0.35f);
 
         // Sea: a wide plane with a deeper band far out.
-        Box(w, "Sea", new Vector3(0f, -0.6f, 10f), new Vector3(120f, 0.1f, 120f), water);
-        Box(w, "SeaDeep", new Vector3(0f, -0.62f, 60f), new Vector3(120f, 0.1f, 60f), waterDeep);
+        Box(w, "Sea", new Vector3(0f, -0.6f, 10f), new Vector3(160f, 0.1f, 100f), water);
+        Box(w, "SeaDeep", new Vector3(0f, -0.62f, 150f), new Vector3(600f, 0.1f, 200f), waterDeep);
+        Box(w, "SeaWide", new Vector3(0f, -0.63f, 0f), new Vector3(600f, 0.1f, 600f), waterDeep);
 
         float minX = Layout.RoadW - 1.6f, maxX = Layout.RoadE + 1.6f;
         float minZ = Layout.RoadS - 2.4f, maxZ = Layout.PierZ;
@@ -342,7 +343,7 @@ public static class BuildHarbor
 
         var sky = LoadOrCreate("M_Sky", Shader.Find("Skybox/Procedural"));
         sky.SetColor("_SkyTint", Palette.SkyTop);
-        sky.SetColor("_GroundColor", Palette.WaterDeep);
+        sky.SetColor("_GroundColor", Palette.SkyHorizon);
         sky.SetFloat("_AtmosphereThickness", 0.7f);
         sky.SetFloat("_Exposure", 1.15f);
         sky.SetFloat("_SunSize", 0.03f);
@@ -358,8 +359,8 @@ public static class BuildHarbor
         RenderSettings.fog = true;
         RenderSettings.fogMode = FogMode.Linear;
         RenderSettings.fogColor = Palette.SkyHorizon;
-        RenderSettings.fogStartDistance = 45f;
-        RenderSettings.fogEndDistance = 140f;
+        RenderSettings.fogStartDistance = 50f;
+        RenderSettings.fogEndDistance = 120f;
         return l;
     }
 
@@ -425,7 +426,7 @@ public static class BuildHarbor
         gameplay.Follow = focus;
         gameplay.LookAt = focus;
         var follow = gameplay.gameObject.AddComponent<CinemachineFollow>();
-        follow.FollowOffset = new Vector3(0f, 26f, -17f);
+        follow.FollowOffset = new Vector3(0f, 30f, -19.6f);
         follow.TrackerSettings.BindingMode = BindingMode.WorldSpace;
         follow.TrackerSettings.PositionDamping = new Vector3(0.6f, 0.6f, 0.6f);
         var comp = gameplay.gameObject.AddComponent<CinemachineRotationComposer>();

@@ -5,9 +5,28 @@ namespace FerryRush
 {
     // Holds the scene-referenced base materials (so builds include their shaders) and hands out
     // palette-tinted copies, cached per colour, for everything spawned at runtime.
+    [DefaultExecutionOrder(-100)]
     public class ArtKit : MonoBehaviour
     {
-        public static ArtKit Instance { get; private set; }
+        static ArtKit s_Owner;
+
+        // Resolves the scene's kit even when another Awake asks first. The material caches belong
+        // to one kit, so a new kit (a reloaded scene) starts them clean.
+        public static ArtKit Instance
+        {
+            get
+            {
+                if (!s_Owner) Adopt(FindFirstObjectByType<ArtKit>());
+                return s_Owner;
+            }
+        }
+
+        static void Adopt(ArtKit kit)
+        {
+            s_Owner = kit;
+            s_Lit.Clear();
+            s_Particle.Clear();
+        }
 
         public Material litBase;       // URP Lit, opaque
         public Material particleBase;  // Sprites/Default for particles
@@ -19,10 +38,7 @@ namespace FerryRush
 
         void Awake()
         {
-            Instance = this;
-            // Caches hold materials made from this scene's base; a reloaded scene starts clean.
-            s_Lit.Clear();
-            s_Particle.Clear();
+            if (s_Owner != this) Adopt(this);
         }
 
         public static Material Lit(Color c, float smoothness = 0.3f)
